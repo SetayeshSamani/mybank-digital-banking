@@ -2,9 +2,47 @@
 
 یک پروژه Full‑Stack آموزشی با ASP.NET Core، Entity Framework Core و SQLite برای مدیریت حساب‌ها و عملیات بانکی در یک وب‌اپ قابل‌ارائه.
 
-![پیش‌نمایش صفحه اصلی](docs/mybank-preview.png)
+## نمای کلی
+
+| حالت روشن | حالت تاریک |
+|---|---|
+| ![صفحه اصلی بانک من در حالت روشن](docs/screenshots/home-light.png) | ![صفحه اصلی بانک من در حالت تاریک](docs/screenshots/home-dark.png) |
+
+### تعامل و انیمیشن کارت خدمات
+
+![حالت هاور و انیمیشن کارت خدمات بانکی](docs/screenshots/feature-hover-animation.png)
 
 > این پروژه برای آموزش و نمونه‌کار ساخته شده و برای نگهداری پول واقعی یا استفاده production آماده نیست.
+
+## تجربه کاربری
+
+### ورود و ساخت حساب کاربری
+
+| ورود به حساب | ثبت‌نام کاربر جدید |
+|---|---|
+| ![فرم ورود به بانک من](docs/screenshots/login.png) | ![فرم ثبت‌نام بانک من](docs/screenshots/register.png) |
+
+### ورود در حالت تاریک و انیمیشن فعال
+
+![فرم ورود دارک با اطلاعات حساب دمو و انیمیشن دستگاه پرداخت](docs/screenshots/login-dark-demo.png)
+
+### داشبورد یکپارچه
+
+![نمای کلی داشبورد بانک من](docs/screenshots/dashboard-overview.png)
+
+| فرم انتقال وجه در داشبورد | جزئیات کامل حساب |
+|---|---|
+| ![فرم انتقال وجه در داشبورد](docs/screenshots/dashboard-transfer-form.png) | ![صفحه جزئیات حساب بانکی](docs/screenshots/account-details.png) |
+
+### خدمات بانکی
+
+| انتقال وجه | مدیریت چک |
+|---|---|
+| ![صفحه انتقال وجه](docs/screenshots/transfer-service.png) | ![صفحه مدیریت چک](docs/screenshots/cheque-service.png) |
+
+| وام و اقساط | گزارش تراکنش‌ها |
+|---|---|
+| ![صفحه وام و اقساط](docs/screenshots/loan-service.png) | ![صفحه گزارش تراکنش‌ها](docs/screenshots/transaction-report.png) |
 
 ## امکانات
 
