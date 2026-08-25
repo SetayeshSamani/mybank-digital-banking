@@ -1,0 +1,115 @@
+@{
+    ViewData["Title"] = "بانکداری دیجیتال";
+}
+
+<section class="hero container">
+    <div class="hero-copy reveal">
+        <span class="eyebrow"><i></i> نسل تازه بانکداری شخصی</span>
+        <h1>پول شما،<br /><em>در احاطه شما.</em></h1>
+        <p>
+            حساب‌ها، انتقال وجه، کارت، چک و اقساط وام را در یک تجربه ساده،
+            سریع و شفاف مدیریت کنید.
+        </p>
+        <div class="hero-actions">
+            <a class="button button-primary button-large" asp-controller="Auth" asp-action="Register">
+                شروع رایگان <span>←</span>
+            </a>
+            <a class="button button-ghost button-large" asp-controller="Auth" asp-action="Login">
+                ورود به همراه‌بانک
+            </a>
+        </div>
+        <div class="trust-row">
+            <span><b>✓</b> بدون هزینه ثبت‌نام</span>
+            <span><b>✓</b> داده آزمایشی امن</span>
+            <span><b>✓</b> همیشه در دسترس</span>
+        </div>
+    </div>
+
+    <div class="hero-visual reveal reveal-delay">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="bank-card bank-card-hero">
+            <div class="card-top">
+                <span class="card-chip"></span>
+                <span class="card-logo">بانک من</span>
+            </div>
+            <div class="card-number" dir="ltr">6219&nbsp; 8610&nbsp; 1234&nbsp; 5678</div>
+            <div class="card-bottom">
+                <span>کاربر آزمایشی</span>
+                <span dir="ltr">09 / 30</span>
+            </div>
+        </div>
+        <div class="floating-stat stat-balance">
+            <span class="stat-icon">↗</span>
+            <div><small>موجودی کل</small><strong dir="ltr">116,650,000</strong><small>تومان</small></div>
+        </div>
+        <div class="floating-stat stat-success">
+            <span class="success-check">✓</span>
+            <div><strong>انتقال موفق</strong><small>همین حالا</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="metrics container" aria-label="آمار سامانه">
+    <div><strong dir="ltr">4</strong><span>نوع حساب بانکی</span></div>
+    <div><strong dir="ltr">24/7</strong><span>دسترسی آنلاین</span></div>
+    <div><strong dir="ltr">100%</strong><span>شفافیت تراکنش‌ها</span></div>
+    <div><strong>RTL</strong><span>تجربه کاملاً فارسی</span></div>
+</section>
+
+<section class="features container" id="features">
+    <div class="section-heading">
+        <span class="eyebrow"><i></i> هرآنچه نیاز دارید</span>
+        <h2>بانکداری بدون پیچیدگی</h2>
+        <p>از افتتاح حساب تا مدیریت وام، همه‌چیز در یک داشبورد یکپارچه قرار دارد.</p>
+    </div>
+    <div class="feature-grid" data-feature-navigation>
+        <a class="feature-card feature-active" href="/banking/transfers" data-feature-key="transfers" aria-label="ورود به بخش انتقال هوشمند">
+            <span class="feature-number">01</span>
+            <div class="feature-motion" aria-hidden="true">
+                <partial name="_PaymentTerminalVisual" />
+            </div>
+            <h3>انتقال هوشمند</h3>
+            <p>انتقال حسابی و کارت‌به‌کارت با کنترل موجودی و ثبت شماره پیگیری.</p>
+            <span class="feature-entry">ورود به بخش <b>←</b></span>
+        </a>
+        <a class="feature-card" href="/banking/cheques" data-feature-key="cheques" aria-label="ورود به بخش مدیریت چک">
+            <span class="feature-number">02</span>
+            <div class="feature-motion" aria-hidden="true">
+                <partial name="_PaymentTerminalVisual" />
+            </div>
+            <h3>مدیریت چک</h3>
+            <p>درخواست دسته‌چک، صدور و تسویه امن با مشاهده وضعیت هر برگه.</p>
+            <span class="feature-entry">ورود به بخش <b>←</b></span>
+        </a>
+        <a class="feature-card" href="/banking/loans" data-feature-key="loans" aria-label="ورود به بخش وام و اقساط">
+            <span class="feature-number">03</span>
+            <div class="feature-motion" aria-hidden="true">
+                <partial name="_PaymentTerminalVisual" />
+            </div>
+            <h3>وام و اقساط</h3>
+            <p>محاسبه خودکار اقساط، پرداخت آنلاین و پیگیری مانده بدهی.</p>
+            <span class="feature-entry">ورود به بخش <b>←</b></span>
+        </a>
+        <a class="feature-card" href="/banking/transactions" data-feature-key="transactions" aria-label="ورود به بخش گزارش تراکنش‌ها">
+            <span class="feature-number">04</span>
+            <div class="feature-motion" aria-hidden="true">
+                <partial name="_PaymentTerminalVisual" />
+            </div>
+            <h3>گزارش شفاف</h3>
+            <p>تاریخچه یکپارچه تراکنش‌ها با تفکیک مبالغ ورودی و خروجی.</p>
+            <span class="feature-entry">ورود به بخش <b>←</b></span>
+        </a>
+    </div>
+</section>
+
+<section class="cta container">
+    <div>
+        <span class="eyebrow eyebrow-light"><i></i> آماده شروع هستید؟</span>
+        <h2>حساب بانکی آزمایشی خود را همین حالا بسازید.</h2>
+    </div>
+    <a class="account-hover-button" asp-controller="Auth" asp-action="Register" aria-label="ساخت حساب کاربری جدید">
+        <span class="account-button-text-one">حساب ندارید؟</span>
+        <span class="account-button-text-two">ساخت حساب کاربری جدید</span>
+    </a>
+</section>

@@ -1,0 +1,125 @@
+# MyBank — سامانه بانکداری دیجیتال
+
+یک پروژه Full‑Stack آموزشی با ASP.NET Core، Entity Framework Core و SQLite برای مدیریت حساب‌ها و عملیات بانکی در یک وب‌اپ قابل‌ارائه.
+
+![پیش‌نمایش صفحه اصلی](docs/mybank-preview.png)
+
+> این پروژه برای آموزش و نمونه‌کار ساخته شده و برای نگهداری پول واقعی یا استفاده production آماده نیست.
+
+## امکانات
+
+- ثبت‌نام و ورود با Cookie Authentication
+- هش رمز عبور با PBKDF2 و مقایسه constant-time
+- چهار نوع حساب: جاری، قرض‌الحسنه، سپرده کوتاه‌مدت و بلندمدت
+- واریز، برداشت و انتقال حساب‌به‌حساب
+- صدور کارت ۱۶ رقمی یکتا و انتقال کارت‌به‌کارت
+- درخواست دسته‌چک، صدور چک و تسویه آن
+- درخواست وام، محاسبه اقساط و بازپرداخت
+- ثبت تاریخچه تراکنش‌ها با شماره پیگیری یکتا
+- تراکنش‌های اتمیک دیتابیس برای جابه‌جایی پول
+- API مبتنی بر JSON با کنترل مالکیت حساب
+- محافظت CSRF روی تمام عملیات تغییردهنده
+- داشبورد فارسی، RTL و کاملاً Responsive
+- داده دمو برای مشاهده سریع پروژه
+
+## تکنولوژی‌ها
+
+| بخش | تکنولوژی |
+|---|---|
+| Backend | ASP.NET Core MVC / Web API (.NET 10) |
+| Database | SQLite + Entity Framework Core 10 |
+| Authentication | Secure Cookie + Data Protection |
+| Frontend | Razor Views + Vanilla JavaScript + CSS |
+| UI | Responsive RTL، بدون وابستگی به UI Framework |
+
+## ساختار پروژه
+
+```text
+Project/
+├── MyBank.Web/              # سامانه Full-Stack
+│   ├── Contracts/           # DTOها و مدل درخواست/پاسخ
+│   ├── Controllers/
+│   │   └── Api/             # REST endpoints
+│   ├── Data/                # DbContext و داده اولیه
+│   ├── Domain/              # موجودیت‌ها و enumها
+│   ├── Services/            # قوانین و عملیات بانکی
+│   ├── Views/               # صفحات Razor
+│   └── wwwroot/             # CSS، JavaScript و assets
+├── scripts/                 # smoke test قابل اجرا
+└── MyBank.slnx
+```
+
+## اجرای پروژه
+
+پیش‌نیاز: [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0)
+
+```powershell
+cd Project
+dotnet restore MyBank.slnx
+dotnet run --project MyBank.Web
+```
+
+سپس آدرس زیر را باز کنید:
+
+```text
+http://localhost:5184
+```
+
+دیتابیس در اولین اجرا به‌صورت خودکار داخل `MyBank.Web/App_Data` ساخته و seed می‌شود.
+
+## حساب دمو
+
+```text
+Email:    demo@mybank.local
+Password: Demo1234
+```
+
+## APIهای اصلی
+
+| Method | Endpoint | کاربرد |
+|---|---|---|
+| GET | `/api/dashboard` | اطلاعات کامل داشبورد |
+| POST | `/api/accounts` | افتتاح حساب |
+| POST | `/api/accounts/deposit` | واریز |
+| POST | `/api/accounts/withdraw` | برداشت |
+| POST | `/api/accounts/transfer` | انتقال حسابی |
+| POST | `/api/accounts/card-transfer` | کارت‌به‌کارت |
+| POST | `/api/accounts/card` | صدور کارت |
+| POST | `/api/cheques/book` | درخواست دسته‌چک |
+| POST | `/api/cheques/write` | صدور چک |
+| POST | `/api/cheques/clear` | تسویه چک |
+| POST | `/api/loans` | درخواست وام |
+| POST | `/api/loans/pay` | پرداخت قسط |
+
+تمام endpointهای بانکی نیازمند Cookie احراز هویت هستند. درخواست‌های `POST` علاوه بر Cookie باید هدر `X-CSRF-TOKEN` داشته باشند؛ فرانت‌اند این مقدار را خودکار ارسال می‌کند.
+
+## تست سریع
+
+در یک ترمینال پروژه را اجرا کنید و سپس:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/smoke-test.ps1
+```
+
+اسکریپت صفحه اصلی، ورود، نشست کاربری، داشبورد و API را بررسی می‌کند و داده بانکی را تغییر نمی‌دهد.
+
+برای بررسی build و آسیب‌پذیری وابستگی‌ها:
+
+```powershell
+dotnet build MyBank.slnx
+dotnet list MyBank.Web package --vulnerable --include-transitive
+```
+
+## قوانین تجاری پیاده‌سازی‌شده
+
+- هر کاربر فقط یک حساب جاری می‌تواند داشته باشد.
+- هیچ برداشت، انتقال، تسویه چک یا پرداخت قسطی بیش از موجودی انجام نمی‌شود.
+- کارت فقط برای حساب جاری یا قرض‌الحسنه صادر می‌شود.
+- شماره حساب، شماره کارت، سریال چک و شماره پیگیری یکتا هستند.
+- هر حساب حداکثر ۱۰ برگ چک استفاده‌نشده دارد.
+- وام فقط روی حساب قرض‌الحسنه، با ۳ تا ۳۶ قسط و یک وام فعال هم‌زمان ارائه می‌شود.
+- جابه‌جایی‌های چندمرحله‌ای پول داخل Database Transaction انجام می‌شوند.
+
+## نکات توسعه Production
+
+پیش از استفاده واقعی باید Identity/KYC، سطح دسترسی کارمند و مدیر، audit log تغییرناپذیر، migrationهای نسخه‌بندی‌شده، محدودسازی نرخ، مدیریت secrets، HTTPS اجباری، تست‌های خودکار گسترده و یک دیتابیس production مانند PostgreSQL یا SQL Server اضافه شوند. همچنین seed حساب دمو باید حذف شود.
