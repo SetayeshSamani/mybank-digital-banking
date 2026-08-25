@@ -1,0 +1,24 @@
+# Build output
+**/bin/
+**/obj/
+artifacts/
+
+# Runtime data and secrets
+MyBank.Web/App_Data/*.db
+MyBank.Web/App_Data/*.db-*
+MyBank.Web/App_Data/keys/
+MyBank.Web/App_Data/edge-profile*/
+MyBank.Web/App_Data/*.png
+
+# IDE and operating system
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Logs and local settings
+*.log
+appsettings.Local.json
