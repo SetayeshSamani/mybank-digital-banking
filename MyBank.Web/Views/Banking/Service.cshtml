@@ -1,0 +1,109 @@
+@model BankingPageViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    string activeClass(string key) => Model.Key == key ? "active" : string.Empty;
+}
+
+@Html.AntiForgeryToken()
+
+<div class="banking-service-page container"
+     data-dashboard
+     data-action-mode="@(Model.InitialAction == null ? "read-only" : "inline")"
+     data-initial-action="@Model.InitialAction">
+    <header class="service-page-hero">
+        <div>
+            <a class="back-link-inline" asp-controller="Dashboard" asp-action="Index">بازگشت به داشبورد ←</a>
+            <span class="eyebrow"><i></i> @Model.Eyebrow</span>
+            <h1>@Model.Title</h1>
+            <p>@Model.Description</p>
+        </div>
+        <div class="service-balance-card">
+            <span>موجودی کل حساب‌ها</span>
+            <strong data-total-balance>—</strong>
+            <small>تومان</small>
+        </div>
+    </header>
+
+    <nav class="service-page-tabs" aria-label="خدمات بانکی">
+        <a class="@activeClass("transfers")" asp-action="Transfers"><span>01</span><strong>انتقال وجه</strong><small>حسابی و کارت‌به‌کارت</small></a>
+        <a class="@activeClass("cheques")" asp-action="Cheques"><span>02</span><strong>مدیریت چک</strong><small>صدور و پیگیری</small></a>
+        <a class="@activeClass("loans")" asp-action="Loans"><span>03</span><strong>وام و اقساط</strong><small>درخواست و بازپرداخت</small></a>
+        <a class="@activeClass("transactions")" asp-action="Transactions"><span>04</span><strong>تراکنش‌ها</strong><small>گزارش ورودی و خروجی</small></a>
+    </nav>
+
+    <main class="service-workspace">
+        @if (Model.Key == "transfers")
+        {
+            <section class="service-action-panel">
+                <div class="section-title-row">
+                    <div><h2>انتقال جدید</h2><p>روش انتقال را انتخاب و اطلاعات مقصد را تکمیل کنید.</p></div>
+                    <div class="service-action-switch">
+                        <button class="active" type="button" data-open-action="transfer">انتقال حسابی</button>
+                        <button type="button" data-open-action="card-transfer">کارت‌به‌کارت</button>
+                    </div>
+                </div>
+                <partial name="_InlineActionForm" />
+            </section>
+
+            <section class="service-data-panel">
+                <div class="section-title-row"><div><h2>حساب‌های قابل استفاده</h2><p>برای مشاهده جزئیات روی هر حساب کلیک کنید.</p></div></div>
+                <div class="account-grid" data-account-list>
+                    <div class="skeleton account-skeleton"></div>
+                    <div class="skeleton account-skeleton"></div>
+                </div>
+            </section>
+        }
+        else if (Model.Key == "cheques")
+        {
+            <section class="service-action-panel">
+                <div class="section-title-row">
+                    <div><h2>عملیات چک</h2><p>دسته‌چک جدید بگیرید یا یک برگه آماده را صادر کنید.</p></div>
+                    <div class="service-action-switch">
+                        <button class="active" type="button" data-open-action="cheque-book">دریافت دسته‌چک</button>
+                        <button type="button" data-open-action="write-cheque">صدور چک</button>
+                    </div>
+                </div>
+                <partial name="_InlineActionForm" />
+            </section>
+
+            <section class="service-data-panel">
+                <div class="section-title-row"><div><h2>فهرست چک‌ها</h2><p>وضعیت آخرین برگه‌های حساب جاری شما</p></div></div>
+                <div class="cheque-table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>سریال</th><th>شماره حساب</th><th>مبلغ</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+                        <tbody data-cheque-list></tbody>
+                    </table>
+                </div>
+            </section>
+        }
+        else if (Model.Key == "loans")
+        {
+            <section class="service-action-panel">
+                <div class="section-title-row"><div><h2>درخواست وام</h2><p>مبلغ و تعداد اقساط را مشخص کنید؛ محاسبه بازپرداخت خودکار است.</p></div></div>
+                <partial name="_InlineActionForm" />
+            </section>
+
+            <section class="service-data-panel">
+                <div class="section-title-row"><div><h2>وام‌های من</h2><p>مبلغ باقی‌مانده و وضعیت بازپرداخت</p></div></div>
+                <div class="loan-list service-loan-list" data-loan-list></div>
+            </section>
+        }
+        else
+        {
+            <section class="service-data-panel transaction-report-panel">
+                <div class="section-title-row"><div><h2>آخرین تراکنش‌ها</h2><p>مبالغ، زمان و شماره پیگیری فعالیت‌های مالی شما</p></div></div>
+                <div class="transaction-list" data-transaction-list>
+                    <div class="skeleton row-skeleton"></div>
+                    <div class="skeleton row-skeleton"></div>
+                    <div class="skeleton row-skeleton"></div>
+                </div>
+            </section>
+        }
+    </main>
+</div>
+
+<div class="toast-stack" data-toast-stack aria-live="polite"></div>
+
+@section Scripts {
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}

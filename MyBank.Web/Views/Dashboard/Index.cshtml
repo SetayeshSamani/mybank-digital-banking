@@ -1,0 +1,151 @@
+@{
+    ViewData["Title"] = "داشبورد";
+}
+
+@Html.AntiForgeryToken()
+
+<div class="dashboard-shell" data-dashboard>
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-profile">
+            <span class="avatar" data-user-avatar>م</span>
+            <div><strong data-user-name>در حال بارگذاری...</strong><small data-user-email></small></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a class="active" href="#overview"><span>⌂</span> نمای کلی</a>
+            <a href="#accounts"><span>▣</span> حساب‌های من</a>
+            <a href="#transactions"><span>↔</span> تراکنش‌ها</a>
+            <a href="#loans"><span>◈</span> وام‌ها</a>
+            <a href="#cheques"><span>▤</span> چک‌ها</a>
+        </nav>
+        <div class="sidebar-help">
+            <span>؟</span>
+            <strong>راهنمای سامانه</strong>
+            <small>این نسخه برای تمرین و نمایش نمونه‌کار ساخته شده است.</small>
+        </div>
+    </aside>
+
+    <div class="dashboard-main">
+        <header class="dashboard-heading" id="overview">
+            <div>
+                <span class="today" data-today></span>
+                <h1>سلام، <span data-first-name>دوست من</span> 👋</h1>
+                <p>خلاصه وضعیت مالی و آخرین فعالیت‌های شما</p>
+            </div>
+            <button class="button button-primary" type="button" data-open-action="create-account">
+                <span>＋</span> افتتاح حساب جدید
+            </button>
+        </header>
+
+        <section class="summary-grid" aria-label="خلاصه مالی">
+            <article class="summary-card summary-primary">
+                <div class="summary-label"><span>موجودی کل حساب‌ها</span><i>◌</i></div>
+                <strong data-total-balance>—</strong>
+                <small>تومان</small>
+                <div class="summary-trend"><b>↑</b> تمام حساب‌های فعال شما</div>
+            </article>
+            <article class="summary-card">
+                <div class="summary-label"><span>تعداد حساب‌ها</span><i class="icon-green">▣</i></div>
+                <strong data-account-count>—</strong>
+                <small>حساب بانکی فعال</small>
+                <button type="button" data-scroll-target="accounts">مشاهده حساب‌ها ←</button>
+            </article>
+            <article class="summary-card">
+                <div class="summary-label"><span>وام‌های فعال</span><i class="icon-gold">◈</i></div>
+                <strong data-loan-count>—</strong>
+                <small>پرونده در حال بازپرداخت</small>
+                <button type="button" data-scroll-target="loans">مدیریت اقساط ←</button>
+            </article>
+            <article class="summary-card">
+                <div class="summary-label"><span>چک‌های آماده</span><i class="icon-blue">▤</i></div>
+                <strong data-cheque-count>—</strong>
+                <small>برگه استفاده‌نشده</small>
+                <button type="button" data-scroll-target="cheques">مدیریت چک‌ها ←</button>
+            </article>
+        </section>
+
+        <section class="dashboard-section" id="accounts">
+            <div class="section-title-row">
+                <div><h2>حساب‌های من</h2><p>موجودی و اطلاعات کارت‌های متصل</p></div>
+                <div class="section-actions">
+                    <button class="text-button" type="button" data-open-action="deposit">واریز</button>
+                    <button class="text-button" type="button" data-open-action="withdraw">برداشت</button>
+                    <button class="button button-dark button-small" type="button" data-open-action="transfer">انتقال وجه</button>
+                </div>
+            </div>
+            <div class="account-grid" data-account-list>
+                <div class="skeleton account-skeleton"></div>
+                <div class="skeleton account-skeleton"></div>
+            </div>
+        </section>
+
+        <section class="quick-actions">
+            <button type="button" data-open-action="transfer"><span>↔</span><div><strong>انتقال حسابی</strong><small>با شماره حساب</small></div></button>
+            <button type="button" data-open-action="card-transfer"><span>▱</span><div><strong>کارت‌به‌کارت</strong><small>انتقال سریع</small></div></button>
+            <button type="button" data-open-action="cheque-book"><span>▤</span><div><strong>دسته‌چک</strong><small>درخواست برگه جدید</small></div></button>
+            <button type="button" data-open-action="write-cheque"><span>✎</span><div><strong>صدور چک</strong><small>برای حساب مقصد</small></div></button>
+            <button type="button" data-open-action="loan"><span>◈</span><div><strong>درخواست وام</strong><small>3 تا 36 ماهه</small></div></button>
+        </section>
+
+        <div class="dashboard-columns">
+            <section class="dashboard-section transaction-section" id="transactions">
+                <div class="section-title-row">
+                    <div><h2>آخرین تراکنش‌ها</h2><p>12 فعالیت اخیر حساب‌های شما</p></div>
+                </div>
+                <div class="transaction-list" data-transaction-list>
+                    <div class="skeleton row-skeleton"></div>
+                    <div class="skeleton row-skeleton"></div>
+                    <div class="skeleton row-skeleton"></div>
+                </div>
+            </section>
+
+            <section class="dashboard-section side-data-section" id="loans">
+                <div class="section-title-row">
+                    <div><h2>وام‌های من</h2><p>وضعیت بازپرداخت</p></div>
+                    <button class="icon-button" type="button" data-open-action="loan">＋</button>
+                </div>
+                <div class="loan-list" data-loan-list></div>
+            </section>
+        </div>
+
+        <section class="dashboard-section" id="cheques">
+            <div class="section-title-row">
+                <div><h2>مدیریت چک‌ها</h2><p>برگه‌های آماده، صادرشده و پاس‌شده</p></div>
+                <div class="section-actions">
+                    <button class="text-button" type="button" data-open-action="write-cheque">صدور چک</button>
+                    <button class="button button-dark button-small" type="button" data-open-action="cheque-book">درخواست دسته‌چک</button>
+                </div>
+            </div>
+            <div class="cheque-table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>سریال</th><th>شماره حساب</th><th>مبلغ</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+                    <tbody data-cheque-list></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+
+<div class="modal-backdrop" data-modal-backdrop hidden>
+    <section class="action-modal" role="dialog" aria-modal="true" aria-labelledby="action-title">
+        <header>
+            <div><span class="modal-kicker">عملیات بانکی</span><h2 id="action-title" data-modal-title></h2></div>
+            <button type="button" class="modal-close" data-modal-close aria-label="بستن">×</button>
+        </header>
+        <div class="modal-payment-visual">
+            <partial name="_PaymentTerminalVisual" />
+        </div>
+        <form data-action-form>
+            <div class="modal-fields" data-modal-fields></div>
+            <p class="modal-hint" data-modal-hint></p>
+            <button class="button button-primary button-block button-large" type="submit" data-submit-button>
+                تأیید و ادامه
+            </button>
+        </form>
+    </section>
+</div>
+
+<div class="toast-stack" data-toast-stack aria-live="polite"></div>
+
+@section Scripts {
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,110 @@
+@using System.Globalization
+@using MyBank.Web.Domain
+@model AccountDetailsDto
+@functions {
+    private static string Money(decimal value) => value.ToString("N0", CultureInfo.InvariantCulture);
+    private static string Date(DateTime value) => value.ToLocalTime().ToString("yyyy/MM/dd - HH:mm", CultureInfo.InvariantCulture);
+}
+@{
+    ViewData["Title"] = "جزئیات حساب";
+    string accountId = Model.Account.Id.ToString();
+}
+
+<div class="account-details-page container">
+    <header class="account-details-heading">
+        <div>
+            <a class="back-link-inline" asp-controller="Dashboard" asp-action="Index">بازگشت به حساب‌ها ←</a>
+            <span class="eyebrow"><i></i> نمای کامل حساب</span>
+            <h1>@Model.Account.TypeTitle</h1>
+            <p>اطلاعات حساب، کارت، گردش مالی و تعهدات مرتبط در یک صفحه.</p>
+        </div>
+        <a class="button button-primary button-large" href="/banking/transfers?accountId=@accountId">انتقال از این حساب ←</a>
+    </header>
+
+    <section class="account-details-hero">
+        <div class="account-identity-card">
+            <div class="account-card-header"><span class="account-type">@Model.Account.TypeTitle</span><span class="account-badge">فعال</span></div>
+            <span>موجودی قابل برداشت</span>
+            <strong>@Money(Model.Account.Balance) <small>تومان</small></strong>
+            <div class="account-number" dir="ltr">@Model.Account.AccountNumber</div>
+            <div class="account-meta-line"><span>تاریخ افتتاح</span><b dir="ltr">@Date(Model.Account.CreatedAt)</b></div>
+            <div class="account-meta-line"><span>نرخ سود</span><b dir="ltr">@Money(Model.Account.InterestRate)%</b></div>
+        </div>
+
+        @if (Model.Account.Card != null)
+        {
+            <div class="detail-bank-card">
+                <div class="card-top"><span class="card-chip"></span><span class="card-logo">بانک من</span></div>
+                <div class="detail-card-number" dir="ltr">@Model.Account.Card.CardNumber</div>
+                <div class="card-bottom"><span>@Model.Account.TypeTitle</span><span dir="ltr">@Model.Account.Card.ExpiresAt.ToString("MM / yy", CultureInfo.InvariantCulture)</span></div>
+            </div>
+        }
+        else
+        {
+            <div class="no-card-panel">
+                <span>□</span><h2>این حساب کارت بانکی ندارد</h2><p>در صورت واجد شرایط بودن، صدور کارت را از داشبورد درخواست کنید.</p>
+            </div>
+        }
+    </section>
+
+    <section class="account-stat-grid">
+        <article><span>مجموع ورودی</span><strong class="incoming-value">+ @Money(Model.TotalIncoming)</strong><small>تومان</small></article>
+        <article><span>مجموع خروجی</span><strong class="outgoing-value">− @Money(Model.TotalOutgoing)</strong><small>تومان</small></article>
+        <article><span>تعداد تراکنش</span><strong>@Model.Transactions.Count.ToString(CultureInfo.InvariantCulture)</strong><small>گردش ثبت‌شده</small></article>
+        <article><span>وام فعال</span><strong>@Model.Loans.Count(item => item.Status == LoanStatus.Active).ToString(CultureInfo.InvariantCulture)</strong><small>پرونده بازپرداخت</small></article>
+    </section>
+
+    <div class="account-detail-columns">
+        <section class="service-data-panel account-transactions-panel">
+            <div class="section-title-row"><div><h2>گردش این حساب</h2><p>آخرین ورودی‌ها و خروجی‌ها با شماره پیگیری</p></div></div>
+            <div class="transaction-list">
+                @if (Model.Transactions.Count == 0)
+                {
+                    <div class="empty-state">تراکنشی برای این حساب ثبت نشده است.</div>
+                }
+                else
+                {
+                    @foreach (TransactionDto item in Model.Transactions)
+                    {
+                        <article class="transaction-row @(item.IsIncoming ? "incoming" : string.Empty)">
+                            <span class="transaction-icon">@(item.IsIncoming ? "↙" : "↗")</span>
+                            <div class="transaction-info"><strong>@item.TypeTitle</strong><small>@item.Description · @item.ReferenceNumber</small></div>
+                            <div class="transaction-amount"><strong>@(item.IsIncoming ? "+" : "−") @Money(item.Amount)</strong><small dir="ltr">@Date(item.CreatedAt)</small></div>
+                        </article>
+                    }
+                }
+            </div>
+        </section>
+
+        <aside class="account-related-panel">
+            <section class="service-data-panel">
+                <div class="section-title-row"><div><h2>وام‌های مرتبط</h2><p>@Model.Loans.Count.ToString(CultureInfo.InvariantCulture) پرونده</p></div></div>
+                @if (Model.Loans.Count == 0)
+                {
+                    <div class="empty-state">وامی برای این حساب وجود ندارد.</div>
+                }
+                else
+                {
+                    @foreach (LoanDto loan in Model.Loans)
+                    {
+                        <article class="related-record"><div><strong>@Money(loan.RemainingAmount) تومان</strong><small>@loan.PaidInstallments.ToString(CultureInfo.InvariantCulture) از @loan.InstallmentCount.ToString(CultureInfo.InvariantCulture) قسط پرداخت شده</small></div><span class="status-pill">@(loan.Status == LoanStatus.Active ? "فعال" : "تسویه‌شده")</span></article>
+                    }
+                }
+            </section>
+            <section class="service-data-panel">
+                <div class="section-title-row"><div><h2>چک‌های مرتبط</h2><p>@Model.Cheques.Count.ToString(CultureInfo.InvariantCulture) برگه</p></div></div>
+                @if (Model.Cheques.Count == 0)
+                {
+                    <div class="empty-state">چکی برای این حساب وجود ندارد.</div>
+                }
+                else
+                {
+                    @foreach (ChequeDto cheque in Model.Cheques.Take(5))
+                    {
+                        <article class="related-record"><div><strong dir="ltr">@cheque.SerialNumber</strong><small>@(cheque.Amount > 0 ? $"{Money(cheque.Amount)} تومان" : "بدون مبلغ")</small></div><span class="status-pill">@cheque.StatusTitle</span></article>
+                    }
+                }
+            </section>
+        </aside>
+    </div>
+</div>
