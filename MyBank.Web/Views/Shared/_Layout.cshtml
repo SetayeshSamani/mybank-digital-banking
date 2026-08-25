@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071b18" />
+    <script>
+        (() => {
+            try {
+                const savedTheme = localStorage.getItem('mybank-theme');
+                const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemTheme;
+                document.documentElement.dataset.theme = theme;
+                document.documentElement.style.colorScheme = theme;
+            } catch {
+                document.documentElement.dataset.theme = 'light';
+            }
+        })();
+    </script>
+    <title>@ViewData["Title"] | بانک من</title>
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="@(User.Identity?.IsAuthenticated == true ? "app-body" : "public-body")">
+    <header class="site-header">
+        <a class="brand" asp-controller="Home" asp-action="Index" aria-label="بانک من">
+            <span class="brand-mark">م</span>
+            <span>
+                <strong>بانک من</strong>
+                <small>بانکداری، ساده و شفاف</small>
+            </span>
+        </a>
+
+        <div class="header-controls">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="فعال‌کردن حالت تیره" aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true">☀</span>
+                <span class="theme-switch" aria-hidden="true"><i></i></span>
+                <span class="theme-icon" aria-hidden="true">☾</span>
+                <span class="theme-label" data-theme-label>روشن</span>
+            </button>
+
+            <button class="nav-toggle" type="button" aria-label="نمایش منو" data-nav-toggle>
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="site-nav" data-site-nav>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Dashboard" asp-action="Index">داشبورد</a>
+                    <span class="nav-user">@User.Identity.Name</span>
+                    <form asp-controller="Auth" asp-action="Logout" method="post">
+                        <button class="button button-ghost button-small" type="submit">خروج امن</button>
+                    </form>
+                }
+                else
+                {
+                    <a href="/#features">امکانات</a>
+                    <a asp-controller="Auth" asp-action="Login">ورود</a>
+                    <a class="button button-primary button-small" asp-controller="Auth" asp-action="Register">
+                        افتتاح حساب
+                    </a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <span>© @DateTime.Now.Year بانک من</span>
+        <span>پروژه آموزشی Full‑Stack با ASP.NET Core</span>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

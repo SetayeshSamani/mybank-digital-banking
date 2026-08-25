@@ -1,0 +1,66 @@
+@model RegisterRequest
+@{
+    ViewData["Title"] = "ثبت‌نام";
+}
+
+<section class="auth-page container auth-register">
+    <div class="auth-panel auth-intro">
+        <a class="back-link" asp-controller="Home" asp-action="Index">→ بازگشت به صفحه اصلی</a>
+        <span class="eyebrow eyebrow-light"><i></i> عضویت در بانک من</span>
+        <h1>شروع یک تجربه<br />بانکی شفاف.</h1>
+        <p>در کمتر از یک دقیقه پروفایل خود را بسازید و اولین حساب را افتتاح کنید.</p>
+        <ul class="auth-benefits">
+            <li><b>✓</b><span><strong>چهار نوع حساب</strong><small>متناسب با نیاز شما</small></span></li>
+            <li><b>✓</b><span><strong>مدیریت یکپارچه</strong><small>کارت، چک و وام در یک‌جا</small></span></li>
+            <li><b>✓</b><span><strong>ثبت امن اطلاعات</strong><small>رمز عبور هش‌شده و نشست امن</small></span></li>
+        </ul>
+        <partial name="_PaymentAnimation" />
+    </div>
+    <div class="auth-panel auth-form-panel">
+        <div class="auth-form-wrap auth-form-wide">
+            <span class="auth-step">ساخت حساب کاربری</span>
+            <h2>به بانک من بپیوندید</h2>
+            <p>اطلاعات پایه خود را با دقت وارد کنید.</p>
+
+            <form method="post" class="stack-form register-form">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+                <div class="form-grid">
+                    <div>
+                        <label asp-for="FirstName">نام</label>
+                        <input asp-for="FirstName" placeholder="مثلاً علی" />
+                        <span asp-validation-for="FirstName" class="field-error"></span>
+                    </div>
+                    <div>
+                        <label asp-for="LastName">نام خانوادگی</label>
+                        <input asp-for="LastName" placeholder="مثلاً احمدی" />
+                        <span asp-validation-for="LastName" class="field-error"></span>
+                    </div>
+                </div>
+
+                <label asp-for="NationalId">کد ملی</label>
+                <input asp-for="NationalId" inputmode="numeric" maxlength="10" placeholder="10 رقم" dir="ltr" />
+                <span asp-validation-for="NationalId" class="field-error"></span>
+
+                <label asp-for="Email">ایمیل</label>
+                <input asp-for="Email" type="email" placeholder="name@example.com" dir="ltr" />
+                <span asp-validation-for="Email" class="field-error"></span>
+
+                <div class="form-grid">
+                    <div>
+                        <label asp-for="Password">رمز عبور</label>
+                        <input asp-for="Password" type="password" placeholder="حداقل 8 کاراکتر" dir="ltr" />
+                        <span asp-validation-for="Password" class="field-error"></span>
+                    </div>
+                    <div>
+                        <label asp-for="ConfirmPassword">تکرار رمز عبور</label>
+                        <input asp-for="ConfirmPassword" type="password" placeholder="تکرار رمز" dir="ltr" />
+                        <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+                    </div>
+                </div>
+
+                <button class="button button-primary button-block button-large" type="submit">ساخت حساب و ورود</button>
+            </form>
+            <p class="auth-switch">قبلاً ثبت‌نام کرده‌اید؟ <a asp-action="Login">وارد شوید</a></p>
+        </div>
+    </div>
+</section>
