@@ -31,7 +31,9 @@
 <body class="@(User.Identity?.IsAuthenticated == true ? "app-body" : "public-body")">
     <header class="site-header">
         <a class="brand" asp-controller="Home" asp-action="Index" aria-label="بانک من">
-            <span class="brand-mark">م</span>
+            <span class="brand-mark" aria-hidden="true">
+                <img src="~/favicon.svg" alt="" />
+            </span>
             <span>
                 <strong>بانک من</strong>
                 <small>بانکداری، ساده و شفاف</small>

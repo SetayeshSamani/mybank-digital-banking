@@ -8,6 +8,22 @@
 |---|---|
 | ![صفحه اصلی بانک من در حالت روشن](docs/screenshots/home-light.png) | ![صفحه اصلی بانک من در حالت تاریک](docs/screenshots/home-dark.png) |
 
+## رابط دو‌زبانه فارسی و انگلیسی
+
+زبان رابط از هدر قابل تغییر است و انتخاب کاربر همراه با جهت کامل `RTL/LTR` ذخیره می‌شود. نشان پولی جدید نیز در هر دو زبان و هر دو تم ثابت باقی می‌ماند.
+
+| English — Light | English — Dark |
+|---|---|
+| ![English MyBank landing page in light mode](docs/screenshots/home-english-light.png) | ![English MyBank landing page in dark mode](docs/screenshots/home-english-dark.png) |
+
+| ورود انگلیسی در حالت تاریک | داشبورد کامل انگلیسی |
+|---|---|
+| ![English login form in dark mode](docs/screenshots/login-english-dark.png) | ![English digital banking dashboard](docs/screenshots/dashboard-english.png) |
+
+### فرم انتقال وجه انگلیسی
+
+![English account transfer form with dynamic translated content](docs/screenshots/dashboard-transfer-english.png)
+
 ### تعامل و انیمیشن کارت خدمات
 
 ![حالت هاور و انیمیشن کارت خدمات بانکی](docs/screenshots/feature-hover-animation.png)
