@@ -74,6 +74,12 @@ button { color: inherit; }
 .site-nav form { margin: 0; }
 .nav-user { color: var(--muted); border-right: 1px solid var(--line); padding-right: 24px; }
 .header-controls { display: flex; align-items: center; gap: 18px; }
+.language-picker { min-height: 40px; padding: 4px; display: inline-flex; align-items: center; gap: 3px; direction: ltr; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); }
+.language-picker button { min-width: 33px; height: 30px; padding: 0 8px; border: 0; border-radius: 15px; color: var(--muted); background: transparent; cursor: pointer; font-size: 9px; font-weight: 900; transition: color .22s ease, background .22s ease, box-shadow .22s ease; }
+.language-picker button:hover { color: var(--forest); }
+.language-picker button.active { color: var(--lime); background: var(--forest); box-shadow: 0 5px 13px rgba(11,59,50,.18); }
+.language-picker button:focus-visible { outline: 3px solid rgba(147,199,147,.45); outline-offset: 2px; }
+.language-icon { width: 23px; color: var(--muted); text-align: center; font-size: 13px; }
 .theme-toggle { min-height: 40px; padding: 5px 9px; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); border: 1px solid var(--line); border-radius: 24px; background: var(--paper); cursor: pointer; transition: border-color .22s ease, background .22s ease, color .22s ease; }
 .theme-toggle:hover { color: var(--ink); border-color: var(--sage); }
 .theme-toggle:focus-visible { outline: 3px solid rgba(147,199,147,.45); outline-offset: 3px; }
@@ -425,8 +431,14 @@ button { color: inherit; }
 }
 
 @media (max-width: 760px) {
-    .site-header { top: 8px; }
-    .header-controls { gap: 7px; }
+    .site-header { top: 8px; padding-inline: 10px; gap: 8px; }
+    .brand { gap: 7px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 11px; }
+    .brand small { display: none; }
+    .header-controls { gap: 5px; }
+    .language-picker { padding-inline: 3px; }
+    .language-icon { display: none; }
+    .language-picker button { min-width: 29px; padding-inline: 6px; }
     .theme-toggle { padding-inline: 7px; }
     .theme-label { display: none; }
     .banking-service-page, .account-details-page { padding-top: 30px; }
@@ -472,6 +484,8 @@ html[data-theme="dark"] .service-data-panel,
 html[data-theme="dark"] .service-action-panel { transition: color .25s ease, background-color .25s ease, border-color .25s ease; }
 html[data-theme="dark"] .site-header { border-color: rgba(147,199,147,.16); background: rgba(10,29,23,.9); box-shadow: 0 14px 42px rgba(0,0,0,.27); }
 html[data-theme="dark"] .theme-toggle { background: #102b21; }
+html[data-theme="dark"] .language-picker { border-color: rgba(147,199,147,.18); background: #102b21; }
+html[data-theme="dark"] .language-picker button.active { color: #071612; background: var(--sage); }
 html[data-theme="dark"] .theme-switch { background: #315344; }
 html[data-theme="dark"] .theme-toggle[aria-pressed="true"] .theme-switch { background: var(--sage); }
 html[data-theme="dark"] .theme-toggle[aria-pressed="true"] .theme-switch i { background: #071612; }
@@ -531,6 +545,16 @@ html[data-theme="dark"] .modal-close { color: var(--ink); background: #19352a; }
 html[data-theme="dark"] .site-footer { border-color: var(--line); }
 html[data-theme="dark"] .empty-code { color: #29463b; }
 html[data-theme="dark"] input::placeholder { color: #70857b; }
+
+/* English / LTR alignment */
+html[dir="ltr"] .nav-user { padding-right: 0; padding-left: 24px; border-right: 0; border-left: 1px solid var(--line); }
+html[dir="ltr"] .sidebar-profile small,
+html[dir="ltr"] .account-number,
+html[dir="ltr"] .service-balance-card strong { text-align: left; }
+html[dir="ltr"] .quick-actions > button { text-align: left; }
+html[dir="ltr"] .data-table th { text-align: left; }
+html[dir="ltr"] .transaction-amount { text-align: right; }
+html[dir="ltr"] .toast-stack { right: 22px; left: auto; }
 @media (max-width: 760px) {
     html[data-theme="dark"] .site-nav { background: #0d241c; }
 }

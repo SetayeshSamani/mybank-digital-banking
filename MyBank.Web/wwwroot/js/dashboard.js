@@ -11,12 +11,14 @@
     const submitButton = document.querySelector('[data-submit-button]');
     const csrf = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
     const inlineMode = root.dataset.actionMode === 'inline';
+    const currentLocale = () => window.MyBankI18n?.getLanguage() === 'en' ? 'en-US' : 'fa-IR-u-nu-latn';
+    const t = value => window.MyBankI18n?.t(value) ?? value;
 
     const money = value => new Intl.NumberFormat('en-US').format(Number(value || 0));
-    const date = value => new Intl.DateTimeFormat('fa-IR-u-nu-latn', {
+    const date = value => new Intl.DateTimeFormat(currentLocale(), {
         year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
     }).format(new Date(value));
-    const shortDate = value => new Intl.DateTimeFormat('fa-IR-u-nu-latn', {
+    const shortDate = value => new Intl.DateTimeFormat(currentLocale(), {
         year: 'numeric', month: '2-digit', day: '2-digit'
     }).format(new Date(value));
     const escapeHtml = value => String(value ?? '')
@@ -73,7 +75,7 @@
         setText('[data-account-count]', money(dashboard.accounts.length));
         setText('[data-loan-count]', money(dashboard.activeLoanCount));
         setText('[data-cheque-count]', money(dashboard.availableChequeCount));
-        setText('[data-today]', new Intl.DateTimeFormat('fa-IR-u-nu-latn', {
+        setText('[data-today]', new Intl.DateTimeFormat(currentLocale(), {
             weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
         }).format(new Date()));
 
@@ -279,7 +281,7 @@
         const definition = actionDefinitions[state.action];
         if (!definition || !submitButton) return;
         submitButton.disabled = true;
-        submitButton.textContent = 'در حال پردازش...';
+        submitButton.textContent = t('در حال پردازش...');
 
         try {
             const data = new FormData(actionForm);
@@ -292,7 +294,7 @@
             toast(error.message, true);
         } finally {
             submitButton.disabled = false;
-            submitButton.textContent = 'تأیید و ادامه';
+            submitButton.textContent = t('تأیید و ادامه');
         }
     });
 
@@ -304,12 +306,12 @@
         if (issueButton) await runQuickAction('/api/accounts/card', { accountId: issueButton.dataset.issueCard });
 
         const loanButton = event.target.closest('[data-pay-loan]');
-        if (loanButton && confirm('قسط این وام از موجودی حساب کسر شود؟')) {
+        if (loanButton && confirm(t('قسط این وام از موجودی حساب کسر شود؟'))) {
             await runQuickAction('/api/loans/pay', { loanId: loanButton.dataset.payLoan });
         }
 
         const chequeButton = event.target.closest('[data-clear-cheque]');
-        if (chequeButton && confirm('آیا از پاس‌کردن این چک مطمئن هستید؟')) {
+        if (chequeButton && confirm(t('آیا از پاس‌کردن این چک مطمئن هستید؟'))) {
             await runQuickAction('/api/cheques/clear', { chequeId: chequeButton.dataset.clearCheque });
         }
 
@@ -349,6 +351,10 @@
         const element = document.querySelector(selector);
         if (element) element.textContent = value;
     }
+
+    document.addEventListener('mybank:languagechange', () => {
+        if (state.dashboard) render();
+    });
 
     function toast(message, error = false) {
         const stack = document.querySelector('[data-toast-stack]');

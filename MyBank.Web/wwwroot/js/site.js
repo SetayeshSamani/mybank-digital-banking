@@ -4,6 +4,7 @@
     const themeToggle = document.querySelector('[data-theme-toggle]');
     const themeLabel = document.querySelector('[data-theme-label]');
     const themeColor = document.querySelector('meta[name="theme-color"]');
+    const t = value => window.MyBankI18n?.t(value) ?? value;
 
     toggle?.addEventListener('click', () => nav?.classList.toggle('open'));
 
@@ -12,8 +13,8 @@
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
         themeToggle?.setAttribute('aria-pressed', String(dark));
-        themeToggle?.setAttribute('aria-label', dark ? 'فعال‌کردن حالت روشن' : 'فعال‌کردن حالت تیره');
-        if (themeLabel) themeLabel.textContent = dark ? 'تیره' : 'روشن';
+        themeToggle?.setAttribute('aria-label', t(dark ? 'فعال‌کردن حالت روشن' : 'فعال‌کردن حالت تیره'));
+        if (themeLabel) themeLabel.textContent = t(dark ? 'تیره' : 'روشن');
         if (themeColor) themeColor.content = dark ? '#071612' : '#071b18';
 
         if (persist) {
@@ -29,6 +30,9 @@
     themeToggle?.addEventListener('click', () => {
         const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         applyTheme(nextTheme, true);
+    });
+    document.addEventListener('mybank:languagechange', () => {
+        applyTheme(document.documentElement.dataset.theme || 'light');
     });
 
     document.querySelectorAll('[data-toggle-password]').forEach(button => {

@@ -12,8 +12,15 @@
                 const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemTheme;
                 document.documentElement.dataset.theme = theme;
                 document.documentElement.style.colorScheme = theme;
+
+                const savedLanguage = localStorage.getItem('mybank-language');
+                const language = savedLanguage === 'en' ? 'en' : 'fa';
+                document.documentElement.dataset.language = language;
+                document.documentElement.lang = language;
+                document.documentElement.dir = language === 'en' ? 'ltr' : 'rtl';
             } catch {
                 document.documentElement.dataset.theme = 'light';
+                document.documentElement.dataset.language = 'fa';
             }
         })();
     </script>
@@ -32,6 +39,12 @@
         </a>
 
         <div class="header-controls">
+            <div class="language-picker" data-language-picker role="group" aria-label="انتخاب زبان">
+                <span class="language-icon" aria-hidden="true">◎</span>
+                <button type="button" data-language-option="fa" aria-label="نمایش سایت به زبان فارسی">فا</button>
+                <button type="button" data-language-option="en" aria-label="View site in English">EN</button>
+            </div>
+
             <button class="theme-toggle" type="button" data-theme-toggle aria-label="فعال‌کردن حالت تیره" aria-pressed="false">
                 <span class="theme-icon" aria-hidden="true">☀</span>
                 <span class="theme-switch" aria-hidden="true"><i></i></span>
@@ -73,6 +86,7 @@
         <span>پروژه آموزشی Full‑Stack با ASP.NET Core</span>
     </footer>
 
+    <script src="~/js/i18n.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
